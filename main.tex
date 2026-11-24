@@ -141,6 +141,9 @@ sits in this book.
 \daysession{24}{2026-11-18}
 \input{entries/q030}
 
+\daysession{25}{2026-11-19}
+\input{entries/q031}
+
 
 
 
@@ -300,4 +303,64 @@ counterpart of the phase in the composition law of the discrete translations $T_
 it vanishes for collinear displacements, which is why $T_uT_u=T_{2u}$ and
 $D(\alpha)D(\alpha)=D(2\alpha)$ hold exactly.
 \end{remark}
+
+% -----------------------------------------------------------------------------
+%  Toolbox entry T8 (next free number after T7).  Paste into the toolbox using
+%  the same tool wrapper as T1--T7; only the body is written here.
+%  Uses \Tr, \id and \usetool{T4}.
+% -----------------------------------------------------------------------------
+
+\textbf{T8. Two-outcome discrimination is optimized by a projector
+(Holevo--Helstrom).} Let $\rho_0,\rho_1$ be density operators on a finite-dimensional
+Hilbert space $\mathcal H$, let $p_0,p_1\ge0$ with $p_0+p_1=1$, and set
+\begin{equation}
+  \Delta:=p_0\rho_0-p_1\rho_1 ,
+  \label{T8:delta}
+\end{equation}
+with $\Pi_+$ the Hermitian projector onto the span of the eigenvectors of $\Delta$ with
+positive eigenvalues. Then every POVM $\{F_0,F_1\}$ on $\mathcal H$ satisfies
+\begin{equation}
+  p_0\Tr(F_0\rho_0)+p_1\Tr(F_1\rho_1)\ \le\ \tfrac12\big(1+\|\Delta\|_1\big),
+  \label{T8:bound}
+\end{equation}
+with equality for the projective measurement $F_0=\Pi_+$, $F_1=\id-\Pi_+$. In
+particular, the maximum over two-outcome POVMs is attained by a projective measurement.
+
+\begin{proof}
+Since $F_1=\id-F_0$ and $\Tr\rho_1=1$, the left side of \eqref{T8:bound} equals
+\begin{equation}
+  p_1+\Tr(F_0\Delta).
+  \label{T8:linear}
+\end{equation}
+By the spectral theorem write $\Delta=\Delta_+-\Delta_-$, where $\Delta_\pm\ge0$ collect
+the positive and the negative eigenvalues; then $\Pi_+\Delta=\Delta_+$ and
+$\|\Delta\|_1=\Tr\Delta_++\Tr\Delta_-$. Because $F_0\ge0$, $\id-F_0\ge0$ and
+$\Delta_\pm\ge0$, the trace of a product of positive operators is non-negative
+\usetool{T4}, so
+\begin{equation}
+  \Tr(F_0\Delta)=\Tr(F_0\Delta_+)-\Tr(F_0\Delta_-)\le\Tr(F_0\Delta_+)
+  =\Tr\Delta_+-\Tr\big((\id-F_0)\Delta_+\big)\le\Tr\Delta_+ .
+  \label{T8:chain}
+\end{equation}
+For $F_0=\Pi_+$ both inequalities are equalities, since $\Tr(\Pi_+\Delta)=\Tr\Delta_+$.
+Finally, $\Tr\Delta=p_0-p_1$ gives $\Tr\Delta_+-\Tr\Delta_-=p_0-p_1$; adding
+$\|\Delta\|_1=\Tr\Delta_++\Tr\Delta_-$ yields $\Tr\Delta_+=\frac12(\|\Delta\|_1+p_0-p_1)$,
+and with $p_0+p_1=1$,
+\[
+  p_1+\Tr\Delta_+=\tfrac12\big(1+\|\Delta\|_1\big). \qedhere
+\]
+\end{proof}
+
+\begin{remark}
+Reference: J.~Watrous, \emph{The Theory of Quantum Information} (CUP, 2018), Thm.~3.4;
+C.~W.~Helstrom, \emph{Quantum Detection and Estimation Theory} (Academic Press, 1976).
+The statement is special to two outcomes: the proof uses that $F_1=\id-F_0$, which
+makes the success probability \eqref{T8:linear} depend on a single operator. With three
+or more outcomes an optimal POVM need not be projective, e.g.\ three equiprobable qubit
+states with Bloch vectors at $120^\circ$, where the optimal success probability is $2/3$
+but every projective measurement gives at most $\frac13\big(1+\frac{\sqrt3}{2}\big)<\frac23$.
+\end{remark}
+
 \end{document}
+
+

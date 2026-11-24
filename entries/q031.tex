@@ -1,0 +1,230 @@
+% -----------------------------------------------------------------------------
+%  entries/q031.tex
+%  First entry of the cryptography sequence (plan: claude/daily-problems/
+%  crypto-sequence-plan.md).  Continues the GHZ/W track of Q028--Q030: the third
+%  party of Q030 is now the adversary.
+%  Rewritten from scratch 19/11/2026 (notation, rounds, correctness vs secrecy).
+%  Mathematics unchanged and checked numerically: GHZ z-rounds Pr[X=Y]=1,
+%  p_guess=1; x-rounds Pr[X=Y]=1/2, p_guess=1/2; joint +1 eigenspace of
+%  sigma_z x sigma_z and sigma_x x sigma_x is span{Phi+}.
+% -----------------------------------------------------------------------------
+\begin{entry}{Q031}{Correlated is not secret}
+
+\entrymeta{
+  topic   = {Quantum key distribution; guessing probability; min-entropy; monogamy},
+  est     = {$\sim$15--20 min to solve; $\sim$75--90 min including the write-up},
+  origin  = Original,
+  source  = {Original problem. The guessing-probability form of the min-entropy is
+    Thm.~1 of R.~K\"onig, R.~Renner and C.~Schaffner, IEEE Trans.\ Inf.\ Theory
+    \textbf{55}, 4337 (2009); the protocol of (b) is that of C.~H.~Bennett,
+    G.~Brassard and N.~D.~Mermin, Phys.\ Rev.\ Lett.\ \textbf{68}, 557 (1992)},
+  url     = https://arxiv.org/abs/0807.1338,
+  prereq  = {\qref{Q030}; Toolbox T2 and T4},
+  status  = drafted,
+}
+
+\begin{problem}
+\emph{What this describes.} Alice and Bob want to produce a shared secret bit by
+measuring parts of a quantum state, while an eavesdropper, Eve, holds the rest of it.
+In \qref{Q030} the holder of the third qubit was a helper; here the same party is the
+adversary. Two requirements must hold at once: Bob must obtain Alice's bit
+(correctness), and Eve must not be able to guess it (secrecy). The problem shows that
+for the GHZ state these requirements trade off against each other, that suitable
+correlations between Alice and Bob alone force both to hold, and that this conclusion
+depends on trusting the measuring devices.
+
+\emph{Rounds.} Alice and Bob hold qubits $A$ and $B$; Eve holds a system $E$ with
+finite-dimensional Hilbert space $\mathcal H_E$. The joint state is a density operator
+$\rho_{ABE}$, and the experiment is repeated on fresh copies of it; one repetition is a
+\emph{round}. In a \emph{basis-$b$ round}, $b\in\{z,x\}$, Alice and Bob each measure
+their qubit in the orthonormal basis $\{\ket{b_0},\ket{b_1}\}$, where
+\begin{equation*}
+  \ket{z_0}=\ket0,\quad \ket{z_1}=\ket1,\qquad
+  \ket{x_0}=\ket+,\quad \ket{x_1}=\ket-,\qquad
+  \ket\pm=\tfrac{1}{\sqrt2}(\ket0\pm\ket1),
+\end{equation*}
+the eigenbases of $\sigma_z=\ket0\!\bra0-\ket1\!\bra1$ and
+$\sigma_x=\ket0\!\bra1+\ket1\!\bra0$. Alice's result is a random variable $X$ and
+Bob's a random variable $Y$, both taking values in $\{0,1\}$; the value $x$ means that
+the vector $\ket{b_x}$ was obtained.
+
+\emph{Eve's knowledge of Alice's bit.} In a basis-$b$ round write $p_x=\Pr[X=x]$. On
+the event $X=x$ (with $p_x>0$), Eve's system is in the state $\rho_E^x$ determined by
+\begin{equation}
+  p_x\,\rho_E^x=\operatorname{Tr}_{AB}\!\Big[\big(\ket{b_x}\!\bra{b_x}\otimes
+  \mathds{1}_B\otimes\mathds{1}_E\big)\rho_{ABE}\Big].
+  \label{q031:cond}
+\end{equation}
+Eve guesses $X$ by measuring a POVM $\{F_0,F_1\}$ on $E$ and announcing $x$ when the
+outcome is $F_x$; she is right with probability
+$\sum_x p_x\operatorname{Tr}(F_x\rho_E^x)$. The \emph{guessing probability} and the
+\emph{min-entropy} of $X$ given $E$ are
+\begin{equation}
+  p_{\mathrm{guess}}(X|E)=\max_{\{F_0,F_1\}}\ \sum_{x\in\{0,1\}}p_x
+  \operatorname{Tr}\big(F_x\rho_E^x\big),
+  \qquad
+  H_{\min}(X|E)=-\log_2 p_{\mathrm{guess}}(X|E).
+  \label{q031:pguess}
+\end{equation}
+(K\"onig, Renner and Schaffner show that this coincides with the general definition of
+the conditional min-entropy when $X$ is classical; by privacy amplification it is,
+up to small corrections, the number of secret bits extractable from $X$.) Choosing
+$F_{x^*}=\mathds{1}$ for the more likely value $x^*$ shows
+$p_{\mathrm{guess}}(X|E)\ge\max_x p_x\ge\frac12$, so $H_{\min}(X|E)\le1$, with
+equality only if $X$ is uniform and Eve's system does not improve on a blind guess.
+Note that \eqref{q031:cond} involves only the marginal $\rho_{AE}$, which no operation
+on $B$ changes: Bob's measurement in the same round does not affect
+$p_{\mathrm{guess}}(X|E)$.
+
+\emph{Key bits.} The intended key is Alice's bit. A basis-$b$ round produces a
+\emph{perfect key bit} if
+\begin{equation}
+  \Pr[X=Y]=1\quad\text{(correctness)}\qquad\text{and}\qquad
+  H_{\min}(X|E)=1\quad\text{(secrecy)}.
+  \label{q031:key}
+\end{equation}
+
+\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=*]
+  \item \emph{GHZ.} Let $\rho_{ABE}=\ket{\mathrm{GHZ}}\!\bra{\mathrm{GHZ}}$ with
+        $\ket{\mathrm{GHZ}}=\frac{1}{\sqrt2}(\ket{000}+\ket{111})$, the qubits ordered
+        $ABE$. For basis-$z$ rounds and, separately, for basis-$x$ rounds, compute
+        $\Pr[X=Y]$ and $H_{\min}(X|E)$. Show that neither kind of round produces a
+        perfect key bit, and say which requirement of \eqref{q031:key} fails in each.
+  \item \emph{Two bases certify secrecy.} Let $\rho_{ABE}$ be any state as above such
+        that $\Pr[X=Y]=1$ both in basis-$z$ rounds and in basis-$x$ rounds. Show that
+        \begin{equation*}
+          \rho_{ABE}=\ket{\Phi^+}\!\bra{\Phi^+}\otimes\rho_E,
+          \qquad \ket{\Phi^+}=\tfrac{1}{\sqrt2}(\ket{00}+\ket{11}),
+        \end{equation*}
+        for some state $\rho_E$ of $E$, and conclude that basis-$z$ rounds produce
+        perfect key bits.
+        
+   \item \emph{Untrusted devices.} Now Alice and Bob receive their devices from Eve and
+        cannot check what they measure. Each device is a box with two buttons: in every
+        round Alice presses $s\in\{0,1\}$ and Bob presses $t\in\{0,1\}$, and the boxes
+        return bits $X$ and $Y$; the buttons pressed are announced publicly after the
+        round. Eve's strategy is classical: before handing over the boxes she programs
+        them with a shared random variable $\Lambda$, drawn afresh in each round
+        independently of the buttons, and keeps a copy of it. The boxes cannot
+        communicate during a round, so Alice's output is a function $X=f(\Lambda,s)$ of
+        $\Lambda$ and her own button only, and likewise $Y=g(\Lambda,t)$. Construct
+        $\Lambda$, $f$ and $g$ such that, for each $b\in\{0,1\}$,
+        \begin{equation*}
+          \Pr[X=Y\mid s=t=b]=1
+          \qquad\text{and}\qquad
+          \Pr[X=0\mid s=b]=\Pr[X=1\mid s=b]=\tfrac12 ,
+        \end{equation*}
+        that is, the statistics that certified perfect key bits in (b). Since Eve knows
+        $\Lambda$ and $s$ is announced, she knows $X$ in every round. Which hypothesis
+        of (b) is absent in this setting?
+\end{enumerate}
+\end{problem}
+
+\begin{solution}[Part (a)]
+For the Pauli-Z basis we have the projections $\proj{0},\proj{1}$ satisfying 
+$\proj{x} \ket{GHZ} = \frac{1}{\sqrt{2}} \ket{xxx}$. 
+Thus
+\begin{equation}
+    \rho^{x}_E =  \proj{x},\quad p_x=\frac{1}{2},
+\end{equation}
+such that
+\begin{equation}
+\begin{split}
+    p_{\mathrm{guess}}(X|E)&=\frac{1}{2}\max_{F_0,F_1}  \Tr(F_0 \proj{0}) + \Tr(F_1 \proj{1})\\
+    &= \frac{1}{2}\max_{F_0,F_1}  \braket{0|F_0|0} + \braket{1|F_1|1}.
+\end{split}
+\end{equation}
+
+Since they are POVMs, $0\leq F_0, F_1\leq \id$. Then, $\braket{x|F_x|x} \leq 1$. Taking $F_x=\proj{x}$, we see that the upper bound is satisfied, and we also have $F_0+F_1 =\id$, so this is a maximal choice such that $p_{\mathrm{guess}}(X|E)=1$, i.e. $H_{\min}(X|E)=0$.
+
+Now for the probability of the outcomes being equal, we can have that
+\begin{equation}
+\begin{split}
+    \Pr(X=Y) =& ||\proj{0}\otimes \proj{0} \otimes I_E \ket{GHZ}||^2 + ||\proj{1}\otimes \proj{1} \otimes I_E \ket{GHZ}||^2\\
+    =& \frac{1}{2} + \frac{1}{2} =1
+\end{split}
+\end{equation}
+
+Meanwhile for the Pauli-X basis we have the projections $\proj{+},\proj{-}$ satisfying 
+$\proj{x} \ket{GHZ} = \frac{1}{\sqrt{2}} \ket{x}\ket{\Phi^x}$, as calculated in \qref{q030}, establishing the relation between the Bell pairs. 
+Thus
+\begin{equation}
+    \rho^{x}_E =  \frac{1}{2}\id,\quad p_x=\frac{1}{2},
+    \label{q031: pauli-X secrecy}
+\end{equation}
+such that
+\begin{equation}
+\begin{split}
+    p_{\mathrm{guess}}(X|E)&=\frac{1}{4}\max_{F_0,F_1}  \Tr(F_0 +F_1 )\\
+    &= \frac{1}{4}\max_{F_0,F_1}   \Tr(\id )\\
+    &= \frac{1}{2}
+\end{split}
+\end{equation}
+and $H_{\min}(X|E)=1$  
+
+Now for the probability of the outcomes being equal, we can have that
+\begin{equation}
+\begin{split}
+    \Pr(X=Y) =& ||\proj{+}\otimes \proj{+} \otimes I_E \ket{GHZ}||^2 + ||\proj{-}\otimes \proj{-} \otimes I_E \ket{GHZ}||^2\\
+    =& \frac{1}{2} ||\proj{+} \otimes I_E \ket{\Phi^+}||^2 + \frac{1}{2} || \proj{-} \otimes I_E \ket{\Phi^-}||^2\\
+    =& \frac{1}{4} + \frac{1}{4} =\frac{1}{2}
+\end{split}
+\end{equation}
+
+So both cases represent a trade-off between correctness and secrecy: the Pauli-Z basis sacrifices secrecy to attain correctness, and the Pauli-X basis does the opposite. 
+
+
+\end{solution}
+
+\begin{solution}[Part (b)]
+
+Consider the reduced state on the subsystem AB, $\rho_{AB}= \Tr_E \rho_{ABE}$, such that $\Tr{\big((O_{AB} \otimes I_E)\rho_{ABE} \Big)}=\Tr(O_{AB}\rho_{AB})$.
+
+The conditions imposed by $\Pr(X=Y)=1$ refer only to measurements on $AB$, which are completely determined by the reduced state $\rho_{AB}$, and must guarantee that Alice and Bob obtain the same outcomes.
+
+The projective measurements that correspond to the outcomes being equal in both basis are $P_Z=\proj{00}  + \proj{11}$ and $P_X = \proj{--} + \proj{++}$, and the reduced state $\rho_{AB}$ must satisfy $\Tr(P_Z\rho_{AB})=\Tr(P_X\rho_{AB})=1$; thus, the state lives in the intersection of the subspaces defined by both projectors.
+
+Notice that $P_Z$ projects onto the subspace of convex combinations of eigenstates with value $+1$ of $Z_A \otimes Z_B$. To see this, take the spectral decomposition of a density matrix $\rho=\sum_i \lambda_i \proj{\psi_i}$, then for a projector $P$
+\begin{equation}
+    \Tr(P\rho)= \sum_i \lambda_i \braket{\psi_i | P|\psi_i} =1.
+\end{equation}
+Since this is a convex combination, we need $\braket{\psi_i | P|\psi_i}=1$, which implies $P\ket{\psi_i}=\ket{\psi_i}$ since $P$ is a projection.
+
+Similarly, we have $P_X$ associated with the +1 eigenvalues of $X_A \otimes X_B$. However, the Bell pair $\ket{\Phi^+}$ is the only state that is simultaneously an eigenstate of value +1 of both $Z \otimes Z$ and $X\otimes X$ (for a two-qubit state, two independent stabilizers fix the state)
+
+Then, we need that $\rho_{AB}=\proj{\Phi^+}$, which is a pure state. Therefore, from \usetool{T2}, we have that $\rho_{ABE} = \proj{\Phi^+} \otimes \rho_E$.
+
+From that initial state, since Eve's subsystem is disentangled from the AB subsystem, the reduced state for Eve is always $\rho_E$, independent of the measurement outcome. Now for the Pauli-Z basis, the probability of Alice measuring the state $\proj{0}$ is $1/2$, which is the same for $\proj{1}$. 
+
+Then
+\begin{equation}
+    p_{\mathrm{guess}} = \frac{1}{2} \Tr((F_0+F_1)\rho_E) = \frac{1}{2}
+\end{equation}
+resulting in $H(X|E)=1$, which confirms the secrecy required for the perfects bits. But notice this also holds for the Pauli-X basis, with the derivation being analogous. 
+
+\end{solution}
+
+\begin{solution}[Part (c)]
+One choice of function can be $f(\lambda,s)= \lambda ⊕ s$, such that boht random variables are defined through it: $X=f(\Lambda,s)$ and $Y=f(\Lambda,t)$.
+
+Clearly, from these expressions, $X=Y$ when $s=t$, satisfying the first condition. To satisfy the second one, we only need $\Lambda$ to be uniformly distributed, independent of the setting, with probability of being $0$ equal to $1/2$, as well as of being $1$.
+
+At b) Eve did not manipulate the internal workings of the device, such that the correlations guarantee Alice and Bob the secrecy and correctness. Nonetheless, if Eve is capable of manipulating the internal workings of the device, she can forge the very same correlation just through a sharing of a hidden variable.
+\end{solution}
+
+% \begin{remark}
+% \end{remark}
+
+\begin{takeaway}
+\end{takeaway}
+
+% \attempt{
+%   date       = ,
+%   time       = ,
+%   difficulty = ,
+%   howitwent  = ,
+%   insight    = ,
+%   note       = ,
+% }
+
+\end{entry}
