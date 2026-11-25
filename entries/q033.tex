@@ -1,0 +1,131 @@
+% -----------------------------------------------------------------------------
+%  entries/q033.tex
+%  Cryptography sequence, CV branch; sequel to Q032.
+%  Solved before issue. Checked numerically (Fock truncation N = 40; reviewer
+%  N = 60): the displaced-parity correlation of the TMSV equals pi^2 W_r for
+%  random displacements; B(r,J) matches the closed form; B = 2 + 4J sinh 2r +
+%  O(J^2); sup -> 1 + 3*2^(-4/3) = 2.1906.  Reviewed by an independent agent
+%  (round 1: scaling no longer given away; labels, rigor, notation fixed).
+% -----------------------------------------------------------------------------
+\begin{entry}{Q033}{Positive, yet nonlocal}
+
+\entrymeta{
+  topic   = {Bell nonlocality; Wigner function; displaced parity; Weyl symbols},
+  est     = {$\sim$30 min to solve; $\sim$100 min including the write-up},
+  origin  = Adapted,
+  source  = {K.~Banaszek and K.~W\'odkiewicz, \emph{Nonlocality of the
+    Einstein--Podolsky--Rosen state in the Wigner representation}, Phys.\ Rev.\ A
+    \textbf{58}, 4345 (1998), Eqs.~(3)--(7); recast in the conventions of \qref{Q021}
+    and \qref{Q032}, with parts (a) and (c) extended},
+  url     = https://arxiv.org/abs/quant-ph/9806069,
+  prereq  = {\qref{Q032}; displaced parity and the Wigner function, \qref{Q021}},
+  status  = drafted,
+}
+
+\begin{problem}
+\emph{What this describes.} \qref{Q032} showed that a non-negative Wigner function
+defeats every Bell test built from binned quadratures, so that Eve can simulate it
+classically. Quadratures are not the only measurement available in optics: displacing
+a mode (mixing it with a strong coherent beam on a beam splitter) and counting photons
+gives the parity of the photon number in the displaced frame, a $\pm1$ observable whose
+mean is proportional to the Wigner function at a point (K.~Banaszek \emph{et al.},
+Phys.\ Rev.\ A \textbf{60}, 674 (1999)). This entry asks whether an entangled state
+whose Wigner function is positive everywhere, the two-mode squeezed vacuum, can violate the CHSH
+inequality with this measurement, and what that says about the argument of \qref{Q032}.
+
+\emph{Setting.} Conventions of \qref{Q021} and \qref{Q032}: $\hbar=1$,
+$\alpha=(x+ip)/\sqrt2$, $D(\alpha)$ the displacement operator, $\Pi=(-1)^{a^\dagger a}$
+the parity, and $\Pi(\alpha):=D(\alpha)\,\Pi\,D(\alpha)^\dagger$, which is Hermitian with
+$\Pi(\alpha)^2=\id$, hence a $\pm1$ observable. The Wigner function is the expectation
+of the displaced parity (A.~Royer, Phys.\ Rev.\ A \textbf{15}, 449 (1977)); for two
+modes,
+\begin{equation}
+  W(x_A,p_A,x_B,p_B)=\frac{1}{\pi^{2}}\,
+  \Tr\!\big[\rho_{AB}\,\Pi_A(\alpha)\otimes\Pi_B(\beta)\big],
+  \qquad \alpha=\tfrac{x_A+ip_A}{\sqrt2},\ \beta=\tfrac{x_B+ip_B}{\sqrt2}.
+  \label{q033:royer}
+\end{equation}
+The rounds are as in \qref{Q032}, with the angles replaced by complex settings: Alice
+measures $\Pi_A(\alpha)$ for $\alpha\in\{\alpha_0,\alpha_1\}$ and Bob measures
+$\Pi_B(\beta)$ for $\beta\in\{\beta_0,\beta_1\}$; $E(\alpha,\beta)$ is the expectation of
+the product of their $\pm1$ outputs, and $\mathcal B$ is \eqref{q032:chsh} with
+$\theta_i,\varphi_j$ replaced by $\alpha_i,\beta_j$. The state is the two-mode squeezed
+vacuum
+$\ket{\psi_r}=(\cosh r)^{-1}\sum_{n\ge0}(\tanh r)^n\ket{n}_A\ket{n}_B$, $r\ge0$, entangled
+for every $r>0$, whose Wigner function is positive everywhere:
+\begin{equation}
+  W_r=\frac{1}{\pi^{2}}\exp\!\Big[-\cosh 2r\,\big(x_A^2+p_A^2+x_B^2+p_B^2\big)
+  +2\sinh 2r\,\big(x_Ax_B-p_Ap_B\big)\Big].
+  \label{q033:tmsv}
+\end{equation}
+
+\emph{Local models and Weyl symbols.} A \emph{local model} is defined as in
+\qref{Q032}, except that the outputs may be random given $\Lambda$: Alice's output is
+$\pm1$ with probabilities $P_A(\pm1\,|\,\lambda,\alpha)\in[0,1]$ and Bob's with
+$P_B(\pm1\,|\,\lambda,\beta)$, both measurable in $\lambda$, drawn independently given
+$\Lambda=\lambda$. Such models also satisfy $|\mathcal B|\le2$ (N.~Brunner \emph{et al.},
+Rev.\ Mod.\ Phys.\ \textbf{86}, 419 (2014), Sec.~II). Let $\mathcal S$ be the set of
+one-mode states that are finite mixtures of finite superpositions of Fock states; their
+Wigner functions are Schwartz functions. To each bounded operator $O$ on one mode
+corresponds a unique tempered distribution $O_W$ on phase space, its \emph{Weyl symbol},
+such that $\Tr(\rho\,O)=\int W_\rho\,O_W\,dx\,dp$ for every $\rho\in\mathcal S$ (the
+integral denoting the pairing of $O_W$ with $W_\rho$). For $O=h(\hat x_\theta)$ with $h$
+bounded Borel, $O_W(x,p)=h(x_\theta)$. For two modes the symbol of $O_A\otimes O_B$ is
+the product of the symbols, and
+\begin{equation}
+  \Tr\!\big[\rho_{AB}\,O_A\otimes O_B\big]=\int_{\RR^4}W_{\rho}\,(O_A)_W\,(O_B)_W\,d^4\lambda
+  \label{q033:weyl2}
+\end{equation}
+holds for every $\rho_{AB}\in\mathcal S_2$, the set of two-mode finite mixtures of finite
+Fock superpositions (Hillery \emph{et al.},
+\emph{op.\ cit.}); \eqref{q032:marginal} is the statement that, for quadratures, it
+holds for every state with $W\in L^1$.
+
+\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=*]
+  \item Take $\alpha_0=\beta_0=0$, $\alpha_1=\sqrt J$, $\beta_1=-\sqrt J$, with $J>0$.
+        Show that
+        \begin{equation}
+          \mathcal B(r,J)=1+2e^{-2J\cosh 2r}-e^{-4Je^{2r}},
+          \label{q033:B}
+        \end{equation}
+        and that for every $r>0$ some $J>0$ gives $\mathcal B(r,J)>2$.
+  \item Determine the functions $J(r)>0$ for which
+        $\liminf_{r\to\infty}\mathcal B\big(r,J(r)\big)>2$, explain physically, using
+        the shape of $W_r$, why $J$ must scale with $r$ in this way, and find
+        $\limsup_{r\to\infty}\sup_{J>0}\mathcal B(r,J)$.
+  \item Find the Weyl symbols of the two projectors $\tfrac12\big(\id\pm\Pi(\alpha)\big)$
+        of a displaced-parity measurement, and compare them with those of the two
+        projectors of a binned quadrature. State a sufficient condition, on $W_\rho$, on
+        the Weyl symbols of the measurement projectors, and on the validity of
+        \eqref{q033:weyl2} for those projectors, under which the construction of
+        \qref{Q032}(a) still yields a local model, now allowing random outputs.
+        Show that displaced parity violates it, and deduce what a continuous-variable
+        Bell violation requires.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}[Part (a)]
+\end{solution}
+
+\begin{solution}[Part (b)]
+\end{solution}
+
+\begin{solution}[Part (c)]
+\end{solution}
+
+% \begin{remark}
+% \end{remark}
+
+\begin{takeaway}
+\end{takeaway}
+
+% \attempt{
+%   date       = ,
+%   time       = ,
+%   difficulty = ,
+%   howitwent  = ,
+%   insight    = ,
+%   note       = ,
+% }
+
+\end{entry}

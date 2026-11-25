@@ -1,0 +1,131 @@
+% -----------------------------------------------------------------------------
+%  entries/q032.tex
+%  Cryptography sequence, CV branch (plan: claude/daily-problems/
+%  crypto-sequence-plan.md).  Pairs with Q033.  Builds on Q031(c) and on the
+%  Wigner-function entries (Q021--Q024).
+%  Solved before issue; reviewed by an independent agent (round 1: wording,
+%  rigor and attribution fixes applied).  No url: no verified link to Bell 1986.
+% -----------------------------------------------------------------------------
+\begin{entry}{Q032}{Eve's hidden variable is a phase-space point}
+
+\entrymeta{
+  topic   = {Bell nonlocality; Wigner function; homodyne detection; device-independent cryptography},
+  est     = {$\sim$10--15 min to solve; $\sim$45 min including the write-up},
+  origin  = Adapted,
+  source  = {The argument is J.~S.~Bell, \emph{EPR correlations and EPW distributions},
+    Ann.\ N.\ Y.\ Acad.\ Sci.\ \textbf{480}, 263 (1986), reprinted as Ch.~21 of
+    \emph{Speakable and Unspeakable in Quantum Mechanics} (CUP, 1987); staged here for
+    normalizable states, binned quadratures and the cryptographic reading of \qref{Q031}},
+  prereq  = {\qref{Q031}(c); Wigner functions as in \qref{Q021}},
+  status  = drafted,
+}
+
+\begin{problem}
+\emph{What this describes.} In optical continuous-variable experiments each party
+measures a \emph{quadrature} of a light mode by homodyne detection, which is fast and
+nearly lossless. Turning the real-valued result into a bit by its sign gives a natural
+$\pm1$ observable for a Bell test. This entry shows that, for every state whose Wigner
+function is non-negative, such a test can never reveal nonlocality, and reads the
+consequence in the language of \qref{Q031}(c).
+
+\emph{Phase space.} Two modes $A$ and $B$, with $[\hat x,\hat p]=i$ on each. For an angle
+$\theta$ the rotated quadrature is $\hat x_\theta:=\hat x\cos\theta+\hat p\sin\theta$,
+and its classical counterpart on phase space is $x_\theta:=x\cos\theta+p\sin\theta$.
+Write $\lambda=(x_A,p_A,x_B,p_B)\in\RR^4$ for a phase-space point and $W(\lambda)$ for the
+two-mode Wigner function of a state $\rho_{AB}$; it is real. You may use the following
+fact (M.~Hillery, R.~F.~O'Connell, M.~O.~Scully and E.~P.~Wigner, Phys.\ Rep.\
+\textbf{106}, 121 (1984)): if $W\in L^1(\RR^4)$, which holds in particular whenever
+$W\ge0$ (by Tonelli: the Husimi function is $Q=W*W_{\mathrm{vac}}$, the convolution
+with the vacuum Wigner function, and $\int Q=1$ by the coherent-state resolution of the
+identity, so $\int W=\int Q=1$), then $\int_{\RR^4}W\,d^4\lambda=1$ and,
+for all angles $\theta,\varphi$ and all bounded Borel functions $h,k:\RR\to\RR$,
+\begin{equation}
+  \Tr\!\big[\rho_{AB}\,h(\hat x^{A}_{\theta})\otimes k(\hat x^{B}_{\varphi})\big]
+  =\int_{\RR^4}W(\lambda)\,h\big(x^{A}_{\theta}\big)\,k\big(x^{B}_{\varphi}\big)\,d^4\lambda .
+  \label{q032:marginal}
+\end{equation}
+
+\emph{The Bell test.} The experiment is repeated in rounds, each on a fresh copy of
+$\rho_{AB}$. In each round Alice chooses an angle $\theta$ and Bob an angle $\varphi$,
+independently of each other and of everything else; Alice measures
+$\hat x^{A}_\theta$ and outputs $U=+1$ if the result is $\ge0$ and $U=-1$ otherwise, Bob
+does the same with $\hat x^{B}_\varphi$ and outputs $V$; the angles are announced
+publicly after the round. Write $E(\theta,\varphi)$ for the expectation of the product
+$UV$ in rounds with these angles and, for four angles
+$\theta_0,\theta_1,\varphi_0,\varphi_1$,
+\begin{equation}
+  \mathcal B:=E(\theta_0,\varphi_0)+E(\theta_0,\varphi_1)+E(\theta_1,\varphi_0)
+  -E(\theta_1,\varphi_1).
+  \label{q032:chsh}
+\end{equation}
+A \emph{local deterministic model} for these statistics is a random variable $\Lambda$,
+whose distribution does not depend on the angles, together with measurable functions
+$u(\lambda,\theta)$ and $v(\lambda,\varphi)$ with values in $\{-1,+1\}$, such that for
+all $\theta,\varphi$ the pair $\big(u(\Lambda,\theta),v(\Lambda,\varphi)\big)$ has the
+same joint distribution as Alice's and Bob's outputs $(U,V)$ in rounds with these
+angles.
+
+
+Suppose $W\ge0$ everywhere. Construct a local deterministic model for the
+        binned-quadrature statistics of $\rho_{AB}$, and deduce that
+        $|\mathcal B|\le2$ for every choice of the four angles.
+ 
+\end{problem}
+
+\begin{solution}
+
+The expectation value of $UV$ can be calculated precisely by taking the functions $h=k=\text{sign}(x)$
+(if $W$ is not singular at $x=0$, subtracting the point $x=0$ from the integral does not alter it since it defines a set of zero measure)
+\begin{equation}
+    E(\theta,\varphi) = \int_{\lambda \in \RR^4} W(\lambda)\text{sign}(x_\theta^A) \text{sign}(x_\varphi^B) d^4\lambda
+\end{equation}
+
+But one must notice that $x_\theta^{{A}}, x_\varphi^B$ are themselves functions of the phase point $\lambda$ in question. Having this in mind, we can write the measurable functions
+\begin{equation}
+    u(\lambda , \theta) =  \text{sign}(x_\theta^A(\lambda)) \
+\end{equation}
+And similarly
+\begin{equation}
+    v(\lambda , \theta) = \text{sign}(x_\varphi^B(\lambda)) \
+\end{equation}
+such that, by taking the hidden variable $\Lambda $, with probability distribution given by $p(\Lambda =\lambda)= W(\lambda)$ (which is possible due to the non-negativity of the Wigner function).
+
+The joint probability distribution of $u,v$ is the same as $U, V$, where one can see from the definition
+\begin{equation}
+     E(\theta,\varphi) = \int p(\lambda)u(\lambda , \theta) v(\lambda , \theta) d^{4}\lambda
+\end{equation}
+
+So the non-negativity, while being normalized, allows $W(\lambda)$ to be a hidden-variable probability distribution which recovers the correct statistics. Then the Bell functional can be written as:
+\begin{equation}
+    \mathcal B = \int p(\lambda) \Big[u(\lambda , \theta_0)\big(v(\lambda , \theta_0)+ v(\lambda , \theta_1)\big)  + u(\lambda , \theta_1)\big(v(\lambda , \theta_0)- v(\lambda , \theta_1)\big) \Big]\, d^4\lambda 
+\end{equation}
+
+Since the measurable functions only attain value $1,-1$, for any given $\lambda$, one of the terms $v(\lambda , \theta_0)+ v(\lambda , \theta_1)$ or $v(\lambda , \theta_0)- v(\lambda , \theta_1)$ is $0$, while the other is equal to $2$. Then, the whole bracket will be either $2u(\lambda , \theta_0)$ or $2u(\lambda , \theta_1)$, such that, considering the nor
+\begin{equation}
+    \mathcal B \leq 2\int p(\lambda) \, d^4\lambda  =2
+\end{equation}
+
+
+\end{solution}
+
+\begin{solution}[Part (b)]
+\end{solution}
+
+% \begin{remark}
+% \end{remark}
+
+\begin{takeaway}
+\end{takeaway}
+
+% \attempt{
+%   date       = ,
+%   time       = ,
+%   difficulty = ,
+%   howitwent  = ,
+%   insight    = ,
+%   note       = ,
+% }
+
+\end{entry}
+
+
