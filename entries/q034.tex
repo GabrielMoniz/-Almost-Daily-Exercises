@@ -1,0 +1,249 @@
+\begin{entry}{Q034}{Finite Squeezing Effcets on Wigner Function}
+
+\entrymeta{
+  topic   = ,
+  est     = 
+  origin  =           % Sourced / Extracted / Adapted / Original
+  source  = 
+  url     = ,                  % optional; makes "source" a live link
+  prereq  = ,
+  status  = drafted,           % drafted / solved / written-up / published
+}
+
+\begin{problem}
+\section*{Exercise: Finite squeezing and the ideal Wigner function of the CV triad}
+
+\textbf{Setting.} Take $\hbar = 1$ and the Wigner function
+$W_\rho(q,p) = \pi^{-N}\int d^Ny\, e^{2ip\cdot y}\bra{q-y}\rho\ket{q+y}$.
+The finitely squeezed triad with weight $\gamma$ and squeezing $r$ is
+\begin{equation*}
+  \psi_{r,\gamma}(q) = \left(\frac{\pi}{\varepsilon}\right)^{-3/4}\exp\!\Bigl(-\tfrac{\varepsilon}{2}|q|^2 + i\gamma\, q_1q_2q_3\Bigr),
+  \qquad \varepsilon \equiv e^{-2r},\quad q\in\mathbb{R}^3 .
+\end{equation*}
+Its ideal limit is $\psi_\infty(q) = e^{i\gamma q_1q_2q_3}$, with Wigner function $W_\infty$
+given by the closed form in terms of $Y_0$ and $K_0$, with $n_j = p_j - \partial_j f(q)$ and
+$f(q) = \gamma\,q_1q_2q_3$.
+
+\subsection*{Part A: the only dimensionless parameter}
+
+\begin{enumerate}
+  \item[A1.] Let $(U_\lambda\psi)(q) = \lambda^{3/2}\psi(\lambda q)$. Show that $U_\lambda$ is unitary
+  and is a product of single-mode squeezers, hence a local Gaussian unitary. By substituting into the
+  Wigner integral and changing variables $y\to\lambda y$, show that
+  $W_{U_\lambda\psi}(q,p) = W_\psi(\lambda q, p/\lambda)$.
+
+  \begin{solution}
+      To see it is unitary, one must see the resulting wave function is still normalized
+      \begin{equation}
+      \begin{split}
+          \int d^3q |U_\lambda \psi|^2 &= \lambda^3 \left(\frac{\pi}{\varepsilon}\right)^{-3/2} \int d^3q\, \exp(\varepsilon\lambda^2 q_1^2 + \varepsilon\lambda^2 q_2^2 + \varepsilon\lambda^2 q_3^2)\\
+          &= \lambda^3 \left(\frac{\pi}{\varepsilon}\right)^{-3/2}\left(\frac{\pi}{\lambda^2\varepsilon} \right)^{3/2} =1
+      \end{split}
+      \end{equation}
+      Also, the transformation is analogous to mapping $\varepsilon \rightarrow \lambda^2\epsilon$ (which already shows that the transformation is unitary), so it represents multiplication of the squeezing parameter $\varepsilon$, which is itself another squeezing of the same magnitude across all modes.  
+
+      The Wigner function identity can be seen by applying the transformation $y \rightarrow y'/\lambda$
+      \begin{equation}
+      \begin{split}
+          W_{U_\lambda\psi}(q,p) &= \pi^{-3} \lambda^3 \int d^3y e^{2ip\cdot y} \psi^*(\lambda q-\lambda y)\psi(\lambda q + \lambda y)\\
+          &= \pi^{-3}  \int d^3y' e^{2i(p/\lambda)\cdot y'} \psi^*(\lambda q-y')\psi(\lambda q +  y')\\
+          &= W_\psi(\lambda q, p/\lambda)
+      \end{split}
+      \end{equation}
+  \end{solution}
+
+  \item[A2.] Show that $U_{e^{r}}\,\psi_{r,\gamma} = \psi_{0,\,\gamma e^{3r}}$. That is, a finitely
+  squeezed triad is locally Gaussian-equivalent to a triad built on vacuum modes, with weight
+  $g = \gamma e^{3r}=\gamma/\varepsilon^3$.
+
+  \begin{solution}
+      Clearly
+      \begin{equation}
+          U_{e^{r}}\,\psi_{r,\gamma} = e^{3r/2} \left(\pi e^{2r}\right)^{-3/4}\exp\!\Bigl(-\tfrac{\varepsilon}{2}e^{2r}|q|^2 + ie^{3r}\gamma\, q_1q_2q_3\Bigr) = \psi_{0,\,\gamma e^{3r}}
+      \end{equation}
+  \end{solution}
+
+  \item[A3.] The map $(q,p)\mapsto(\lambda q,p/\lambda)$ has unit Jacobian. Use this to show that the
+  negative volume $\delta = \int|W| - 1$ depends on $(r,\gamma)$ only through $g$.
+
+    \begin{solution}
+      From the Jacobian, we have for any $\lambda$ 
+      \begin{equation}
+          \int dqdp |W_\psi(q,p)| = \int dqdp |W_\psi(\lambda q, p/\lambda)|
+      \end{equation}
+      Thus, from item A1, the negativity is invariant under the gate $U_\lambda$ transformation, for any $\lambda$.
+
+      Therefore, any rescaling of the parameters that preserves the quantity $g$ also preserves the negative volume; since it can in general be parametrized through $\gamma \rightarrow  \gamma \lambda^{6}$ and $\varepsilon \rightarrow \varepsilon\lambda^2$, such that the wave function transforms as 
+      \begin{equation}
+          \psi_{r,\gamma} \rightarrow \left(\frac{\pi}{\lambda^2 \varepsilon}\right)^{-3/4}\exp\!\Bigl(-\tfrac{\varepsilon}{2}\lambda^2|q|^2 + i\gamma\, (\lambda^2q_1)( \lambda^2q_2 )(\lambda^2q_3)\Bigr) = U_\lambda \psi_{r,\gamma}
+      \end{equation}
+  \end{solution}
+  
+
+   \item[A4.] Since, from A1, the gate is squeezing across all three modes, $U_{e^{r}}^\dagger = \hat S_1(-r)\hat S_2(-r)\hat S_3(-r)$, with $$
+\hat S(r) = \exp\!\Bigl(\tfrac{i r}{2}\,(\hat q\hat p + \hat p\hat q)\Bigr)
+$$. Then write A2 as an operator identity
+  for $e^{i\gamma\hat q_1\hat q_2\hat q_3}$, and generalize it to the $k$-adic gate to find $g = \gamma e^{kr}$.
+  Compare with the single-mode cubic gate,
+  $\hat\Gamma(\gamma)\hat S(-r) = \hat S(-r)\hat\Gamma(\gamma e^{3r})$ with $\hat\Gamma(\gamma) = e^{i\gamma\hat x^3}$
+  [Brunelli and Houhou, PRA \textbf{100}, 013831 (2019), App.~B.1, Eq.~(B1)]:
+  where does the factor $e^{3r}$ come from in each case?
+
+\begin{solution}
+     One can use the well-known fact that conjugation by a unitary satisfies $S(r)^\dagger f(\hat q)S(r)=f(S^\dagger \hat q S)$, and for the squeezing operator in particular, $S^\dagger(r) \hat q S(r) = e^{-r}\hat q$, so we have:
+     $$S(r)^\dagger e^{i\gamma\hat q}S(r)= e^{i\gamma e^{-r}\hat q}$$
+
+    For the one-mode cubic gate, we just have to notice that $S^\dagger(r) \hat q^3 S(r) = (S^\dagger(r) \hat q S(r))^3= e^{-3r}\hat q^3$, meanwhile, for the generic k-adic gate $\Gamma_k(\gamma)=e^{i\gamma q_1\cdots q_k}$, we see that each mode squeezing multiplies the coupling of modes by $e^{-r}$, ultimately leading to
+    \begin{equation}
+        S_1(r)^\dagger\cdots S_k(r)^\dagger\Gamma_k(\gamma)S_1(r)\cdots S_k(r) = \Gamma_k(\gamma e^{-kr})
+    \end{equation}
+
+    The expression from item A2 is just the conjugation law applied to the vacuum state for $k=3$
+\end{solution}
+   
+
+  \item[A5.] Interpret $g \gg 1$ as $e^{r} \gg \ell_\gamma \equiv \gamma^{-1/3}$. What is the physical
+  meaning of $\ell_\gamma$? \emph{Hint: at what $|q|$ does the cubic phase become of order one?}
+
+It sets a characteristic length scale for the squeezing, such that the condition $g \gg 1$ means the squeezing is strong in the relevant physical scale, getting close to the first-order approximation of the ideal phase gate for $|q|^2\leq \ell_\gamma^2 \ll e^{2r} $ (considering that $\exp(\epsilon |q|^2) = 1 + O(e^{-2r}|q|^2)$  and in that regime $e^{-2r}|q|^2 \ll 1$)
+  
+\end{enumerate}
+
+\subsection*{Part B: what finite squeezing does to $W_\infty$}
+
+\begin{enumerate}
+  \item[B1.] Using $|q+y|^2 + |q-y|^2 = 2|q|^2 + 2|y|^2$, show that
+  \begin{equation*}
+    \psi^*_{r,\gamma}(q+y)\,\psi_{r,\gamma}(q-y) = N_r^2\, e^{-\varepsilon|q|^2}\, e^{-\varepsilon|y|^2}\,
+    \psi_\infty^*(q+y)\,\psi_\infty(q-y),
+    \qquad N_r^2 = (\varepsilon/\pi)^{3/2}.
+  \end{equation*}
+
+  \begin{solution}
+      Follows directly from the definition
+  \end{solution}
+  
+\item[B2.] \emph{Convolution theorem in the Wigner convention.} For $A:\mathbb{R}^N\to\mathbb{C}$, define
+  $\mathcal{F}[A](p) = \pi^{-N}\int d^Ny\, e^{2ip\cdot y}A(y)$.
+  \begin{enumerate}
+    \item[(a)] Using $\int d^Np\, e^{2ip\cdot(y-y')} = \pi^N\delta(y-y')$, show that the inverse is
+    $A(y) = \int d^Np\, e^{-2ip\cdot y}\,\mathcal{F}[A](p)$.
+    \item[(b)] Show that, for two functions $A$ and $B$,
+    \begin{equation*}
+      \mathcal{F}[AB](p) = \int d^Np'\;\mathcal{F}[A](p-p')\,\mathcal{F}[B](p').
+    \end{equation*}
+    \emph{Hint: write $A$ and $B$ through (a) and integrate over $y$ first.}
+  \end{enumerate}
+
+  \begin{solution}
+  a) Take $\tilde{A}(p) = \pi^{-N}\int d^Ny\, e^{2ip\cdot y}A(y)$ as the Fourier transform. Then
+      \begin{equation}
+          \begin{split}
+              A(y)&= \int d^Nx\ \delta(x-y)A(x)\\
+              &= \pi^{-N}\int d^Nx \int d^Np\, e^{2ip\cdot(x-y)}A(x)\\
+              &= \int d^Np\, e^{-2ip\cdot y}\left(\pi^{-N}\int d^Nx\ e^{2ip\cdot x}A(x)\right)\\
+              &= \int d^Np\, e^{-2ip\cdot y}\tilde{A}(p).
+          \end{split}
+      \end{equation}
+
+  b) Writing $A$ and $B$ through (a) and integrating over $y$ first,
+      \begin{equation}
+          \begin{split}
+              \widetilde{AB}(p)&= \pi^{-N}\int d^Ny\, e^{2ip\cdot y}A(y)B(y)\\
+              &= \pi^{-N}\int d^Ny\, e^{2ip\cdot y}\int d^Np'\,\tilde{A}(p')\,e^{-2ip'\cdot y}\int d^Np''\,\tilde{B}(p'')\,e^{-2ip''\cdot y}\\
+              &= \int d^Np'\, d^Np''\,\tilde{A}(p')\,\tilde{B}(p'')\left(\pi^{-N}\int d^Ny\, e^{2iy\cdot(p-p'-p'')}\right)\\
+              &= \int d^Np'\, d^Np''\,\tilde{A}(p')\,\tilde{B}(p'')\,\delta(p-p'-p'')\\
+              &= \int d^Np'\,\tilde{A}(p')\,\tilde{B}(p-p').
+          \end{split}
+      \end{equation}
+\end{solution}
+
+
+  \item[B2.] Consider that $\int dy\, e^{2iyp - \varepsilon y^2} = \sqrt{\pi/\varepsilon}\; e^{-p^2/\varepsilon}$. With the convolution theorem in this Fourier convention, show that
+  \begin{equation*}
+    \frac{W_r(q,p)}{N_r^2} = e^{-\varepsilon|q|^2}\,\bigl(G_\varepsilon *_p W_\infty\bigr)(q,p),
+    \qquad G_\varepsilon(p) = (\pi\varepsilon)^{-3/2} e^{-|p|^2/\varepsilon},
+  \end{equation*}
+  and check that $G_\varepsilon$ is normalized with variance $\varepsilon/2$ per component.
+  Interpret this as a Gaussian envelope in $q$ times a smearing in $p$ on the scale $e^{-r}$.
+
+
+  
+\begin{solution}
+From B1
+    \begin{equation}
+      \frac{W_r(q,p)}{N_r^2} = \pi^{-1}\int dy  e^{2ip y} e^{-\varepsilon|q|^2}\, e^{-\varepsilon|y|^2}\,
+    \psi_\infty^*(q+y)\,\psi_\infty(q-y)
+  \end{equation}
+
+  and the Wigner function $W_\infty(q,p)$ is precisely the Fourier transform of $\psi_\infty^*(q+y)\,\psi_\infty(q-y)$ for fixed $q$, while, as already given by the question, just generalizing to three dimensions
+  \begin{equation}
+      G_\varepsilon(p) = \pi^{-3}\int d^3y e^{2ip\cdot y-\varepsilon|y|^2} 
+  \end{equation}
+
+  such that the expression follows directly from the theorem.
+\end{solution}
+  
+
+  \item[B4.] \emph{Consistency check.} For a quadratic $f$ (a graph state), $W_\infty = \delta(n)$.
+  Show that B3 gives a Gaussian whose nullifier variances are $e^{-2r}/2$, in agreement with the
+  finite-squeezing section.
+
+  \item[B5.] Explain why $\|W_r - W_\infty\|$ is meaningless: $W_r \to 0$ pointwise, and
+  $W_\infty \notin L^1$. \emph{Hint: the large-argument decay of $Y_0$.}
+\end{enumerate}
+
+\subsection*{Part C: first-order expansion and its domain of validity}
+
+\begin{enumerate}
+  \item[C1.] From the second moment of $G_\varepsilon$, show that
+  $G_\varepsilon * h = h + \tfrac{\varepsilon}{4}\Delta_p h + O(\varepsilon^2)$ for smooth $h$. Deduce
+  \begin{equation*}
+    \frac{W_r}{N_r^2} = W_\infty + \varepsilon\Bigl(\tfrac14\Delta_p W_\infty - |q|^2 W_\infty\Bigr) + O(\varepsilon^2).
+  \end{equation*}
+
+  \item[C2.] Argue that C1 holds in the sense of distributions: for any Schwartz function
+  $\varphi(q,p)$, $\int\varphi\,(W_r/N_r^2 - W_\infty) = O(\varepsilon)$.
+
+  \item[C3.] Since $W_\infty$ depends on $p$ only through $n$, we have $\Delta_p = \Delta_n$. In the region
+  $n_1n_2n_3 > 0$, use $z = 4\sqrt{n_1n_2n_3}$, Bessel's equation and
+  $Y_0(z)\sim\sqrt{2/\pi z}\,\sin(z-\pi/4)$ to estimate the fringe spacing in $n_3$,
+  $\delta n_3 \approx \frac{\pi}{2}\sqrt{n_3/(n_1n_2)}$.
+
+  \item[C4.] Show that the correction in C1 is small where $|q| \ll e^{r}$ and $\delta n_j \gg e^{-r}$.
+  Conclude that the convergence is local, not uniform, and that the global statement is the one in $g$.
+\end{enumerate}
+
+\subsection*{Part D: numerical check}
+
+\begin{enumerate}
+  \item[D1.] Plot your numerical $\delta$ against $g = \gamma e^{3r}$ for at least two values of
+  $\gamma$. If Part A holds, the curves collapse onto a single curve.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\end{solution}
+
+% \begin{remark}
+% \end{remark}
+
+\begin{takeaway}
+\end{takeaway}
+
+%  Everything below is optional.  An entry with no attempt block is complete.
+%  Record only what would change what you do next time: typos and arithmetic
+%  slips you caught yourself are artefacts of the medium, not facts about the
+%  mathematics.  Add "public," to show this block in the public build.
+\attempt{
+  date       = ,               % ISO, YYYY-MM-DD -- required if the block is used
+  time       = ,
+  difficulty = ,               % 1-5, perceived
+  howitwent  = ,
+  insight    = ,
+  note       = ,
+}
+
+\end{entry}
+
+

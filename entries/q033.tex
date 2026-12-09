@@ -89,29 +89,184 @@ holds for every state with $W\in L^1$.
           \label{q033:B}
         \end{equation}
         and that for every $r>0$ some $J>0$ gives $\mathcal B(r,J)>2$.
-  \item Determine the functions $J(r)>0$ for which
-        $\liminf_{r\to\infty}\mathcal B\big(r,J(r)\big)>2$, explain physically, using
-        the shape of $W_r$, why $J$ must scale with $r$ in this way, and find
-        $\limsup_{r\to\infty}\sup_{J>0}\mathcal B(r,J)$.
-  \item Find the Weyl symbols of the two projectors $\tfrac12\big(\id\pm\Pi(\alpha)\big)$
-        of a displaced-parity measurement, and compare them with those of the two
-        projectors of a binned quadrature. State a sufficient condition, on $W_\rho$, on
-        the Weyl symbols of the measurement projectors, and on the validity of
-        \eqref{q033:weyl2} for those projectors, under which the construction of
-        \qref{Q032}(a) still yields a local model, now allowing random outputs.
-        Show that displaced parity violates it, and deduce what a continuous-variable
-        Bell violation requires.
+  \item Find how $J$ must scale with $r$ for $\mathcal B\big(r,J(r)\big)$ to converge to
+        a value larger than $2$ as $r\to\infty$. Precisely: identify a combination
+        $\kappa(r)$ of $J(r)$ and $r$ such that, whenever $\kappa(r)$ converges to some
+        $\kappa_\infty\in[0,\infty]$, the limit of $\mathcal B$ depends only on
+        $\kappa_\infty$; determine the values of $\kappa_\infty$ for which this limit
+        exceeds $2$, and the largest limiting value.
+  \item \emph{Where the violation lives.} Parts (a) and (b) are algebra; this item
+        asks for the geometric picture behind them. By \eqref{q033:royer}, each
+        correlator is the value of $W_r$ at a single phase-space point, so $\mathcal B$
+        is a signed combination of four point values of one positive function, not an
+        average against $\pm1$-valued functions as in \qref{Q032}. The aim is to read
+        off from the shape of $W_r$ alone why the violation needs $J$ to scale as in (b),
+        and which feature of the four points makes $\mathcal B$ exceed $2$.
+        \begin{enumerate}[label=(\roman*)]
+          \item Restrict $W_r$ to the plane $p_A=p_B=0$ and write its exponent in the
+                coordinates $u=(x_A-x_B)/\sqrt2$ and $v=(x_A+x_B)/\sqrt2$. Give the widths
+                of $W_r$ along $u$ and along $v$ as functions of $r$.
+          \item Explain why every
+                correlator except $E(\alpha_0,\beta_0)$ vanishes as $r\to\infty$ at fixed
+                $J$, why all of them tend to $1$ if $Je^{2r}\to0$, and which property of
+                the positions of the points, relative to the two widths, produces
+                $\mathcal B>2$ in between. Consider disagreement probabilities, $\delta_{ij} := \Pr[\text{Alice's output $\neq$ Bob's output} ] = (1 - E_{ij})/2$., such that $$\mathcal B = 2- 2(\delta_{00}+\delta_{01}+\delta_{10}-\delta_{11})$$ and $$\mathcal B \leq 2 \iff \delta_{11} \leq \delta_{00}+\delta_{01}+\delta_{10}$$
+        \end{enumerate}
 \end{enumerate}
 \end{problem}
 
 \begin{solution}[Part (a)]
+The first thing to notice is that such a Bell functional is directly expressed by the Wigner function from the expression of displaced parity
+\begin{equation}
+\begin{split}
+    \mathcal B &= \Tr \Big[\rho_{AB} \big(\Pi(\alpha_0)\otimes \Pi(\beta_0) + \Pi(\alpha_0)\otimes \Pi(\beta_1)+ \Pi(\alpha_1)\otimes \Pi(\beta_0)-\Pi(\alpha_1)\otimes \Pi(\beta_1)\big)\Big]\\
+    &= \pi^2 \big[ W(\alpha_0,\beta_0) + W(\alpha_0,\beta_1) + W(\alpha_1,\beta_0)
+    - W(\alpha_1,\beta_1)\big]
+\end{split}
+\end{equation}
+
+So, for the state considered, we have
+\begin{equation}
+    \begin{split}
+    W(0,0)&= \frac{1}{\pi^2}\\
+    W(0,-\sqrt{J})&= \frac{1}{\pi^2} e^{-2 J\cosh(2r)}\\
+    W(\sqrt{J}, 0)&= \frac{1}{\pi^2} e^{-2 J\cosh(2r)}\\
+    W(\sqrt{J}, -\sqrt{J})&= \frac{1}{\pi^2} e^{-4 J( \cosh(2r) +\sinh(2r))}= \frac{1}{\pi^2} e^{-4 Je^{2r}}\\
+\end{split}
+\end{equation}
+such that for the setting considered, the Bell functional reads
+\begin{equation}
+    \mathcal B(r, J) = 1 + 2e^{-2 J\cosh(2r)} - e^{-4 Je^{2r}}
+\end{equation}
+
+Now, fixing $r$ we can see that $\lim_{J\rightarrow 0+} \mathcal B(r, J) =2$. Calculating the partial derivative with respect to $J$ and expanding the exponential to attain the series in J:
+\begin{equation}
+\begin{split}
+    \frac{\partial \mathcal B}{\partial J} &= 4e^{2r} e^{-4 Je^{2r}} - 4\cosh(2r)e^{-2 J\cosh(2r)} \\
+    &= 4\sinh(2r) + O(J)
+\end{split}
+\end{equation}
+which is positive as $J\rightarrow 0+$ since $r>0$. Thus, for sufficiently small $J$ we have $\mathcal B(r, J) > \lim_{J\rightarrow 0+} \mathcal B(r, J) =2$.
+
+
+We can further see that
+\begin{equation}
+    \begin{split}
+         \frac{\partial \mathcal B}{\partial J} >0 &\iff  e^{2r} e^{-4 Je^{2r}} > \cosh(2r)e^{-2 J\cosh(2r)}\\
+         &\iff \frac{e^{2r}}{\cosh(2r)} >  e^{2J (2e^{2r}-\cosh(2r))}\\
+         &\iff J<\frac{2r -\ln (\cosh(2r))}{4e^{2r}-2\cosh(2r)}
+    \end{split}
+    \label{q033: inequality for J}
+\end{equation}
+such that for any $J$ in this region (considering we established $J>0$ from the start) we have $\mathcal B(r, J) >2$. 
+
 \end{solution}
 
 \begin{solution}[Part (b)]
+We should start from inequality \eqref{q033: inequality for J} as see how the right-hand side scales as $r$ grows.
+
+First notice that $\cosh(2r)= e^{2r}(1+e^{-4r})/2$, such that $\ln(\cosh(2r))= 2r - \ln(2) + \ln(1+e^{-4r})$, whereas $4e^{2r}-2\cosh(2r)=3e^{2r}-e^{-2r}$. Then, the right-hand side of the equation is expressed by 
+\begin{equation}
+     f(r)=\frac{\ln(2) - \ln(1+e^{-4r})}{3e^{2r}-e^{-2r}} 
+\end{equation}
+which, for large $r$, scales as $\ln(2)e^{-2r}/3.$
+
+In practice, taking $J(r)<f(r)$ for all $r$ implies $\mathcal B(r,J(r))>2$. Nonetheless, as we take $r \rightarrow \infty$, the limit might go to $2$, so we need to properly deal with the scaling for large $r$. 
+
+ The scaling suggests that we rewrite the function in terms of a new variable $Je^{2r} \equiv \kappa$, such that
+\begin{equation}
+    \mathcal B = 1+ 2e^{-\kappa -\kappa e^{-4r}} -e^{-4\kappa}
+\end{equation}
+
+For sufficiently large $r$, the functional is approximately 
+\begin{equation}
+    \mathcal B \approx 1+ 2e^{-\kappa } -e^{-4\kappa}
+\end{equation}
+which is greater than $2$ as long as $2e^{-\kappa } -e^{-4\kappa}>1$. This can be written in terms of a polynomial inequality by taking $x=e^{-\kappa}$ and $p(x)=x^4 -2x+1$, such that the Bell functional is greater than 2, when the polynomial is negative.
+
+Notice that $x=1$ is a root of the polynomial. The derivative of the polynomial is $p'(x)=4x^3-2$, such that the polynomial strictly decreases in the region $x< 2^{-1/3}$ and strictly increases for $x> 2^{-1/3}$. 
+
+
+From that, we get that $x=e^{-\kappa}=2^{-1/3} $ establishes the minimum value for the polynomial, i.e., the maximum value for the Bell function near the limit of large $r$, which is $\kappa=\ln(2)/3$. Therefore,
+\begin{equation}
+\begin{split}
+  \max_{\substack{J:(0,\infty)\to(0,\infty)\\ J(r)e^{2r}\to\kappa_\infty}}
+  \ \lim_{r\to\infty}\mathcal B\big(r,J(r)\big)
+  &= \max_{\kappa_\infty\in[0,\infty]} \Big(1+2e^{-\kappa_\infty}-e^{-4\kappa_\infty}\Big) \\
+  &= 1+2^{2/3}-2^{-4/3} \\
+  &= 1+3\cdot 2^{-4/3} \\
+  &\approx 2.19 ,
+\end{split}
+\end{equation}
+
+But also, the polynomial has only two real roots, with the other two complex; for $x<0$ the polynomial is positive, and it decreases until it finds the first root $x_0$; the polynomial gets negative and keeps decreasing until the maximum is attained; then it starts to increase; after the second root $x_1=1$ it becomes positive, and for $x>1$ it stays positive.
+
+So any $J(r)$ should be such that $\kappa = Je^{2r}$ satisfies $x_0<\lim_{r\rightarrow \infty} e^{-\kappa}<x_1$. Despite the freedom, notice the scaling is fixed. 
+
+
+\begin{equation}
+\begin{split}
+    p(x) &= x^4 -x^3+ x^3 -x^2 +x^2 -x - x+1 \\
+    &= (x-1) (x^3+x^2+x-1)
+\end{split}
+\end{equation}
+
 \end{solution}
 
 \begin{solution}[Part (c)]
+i) For $p_A=p_B=0$ the Wigner function reduces to
+\begin{equation}
+    W_r=\frac{1}{\pi^{2}}\exp\!\Big[-\cosh 2r\,\big(x_A^2+x_B^2\big)
+  +2\sinh 2r\,\big(x_Ax_B\big)\Big].
+\end{equation}
+Meanwhile, for these variables $2u^2 = x_A^2 -2x_Ax_B+x_B^2$ and $2v^2 = x_A^2 +2x_Ax_B+x_B^2$ such that $x_A^2+x_B^2 = u^2 +v^2$ and $2x_Ax_B=v^2 - u^2 $. Hence
+\begin{equation}
+\begin{split}
+    W_r&=\frac{1}{\pi^{2}}\exp\!\Big[-\cosh 2r\,\big(u^2 +v^2\big)
+  +\sinh 2r\,\big(v^2 -u^2\big)\Big]\\
+  &=\frac{1}{\pi^{2}}\exp\!\Big[-e^{-2r}\,v^2 
+  -e^{2r}\,u^2\Big].
+\end{split}
+\end{equation}
+This is the Wigner function for a squeezed state, with $u$ and $v$ as canonical variables.
+
+ii) In the cases considered, $u_{ij}  = \text{Re}(\alpha_i -\beta_j) = \alpha_i - \beta_j$ (since we took real phases) and none of them vanishes, except $u_{00}$. This ensures, due to $-e^{2r}$ factor multiplying it in the exponent forces the Wigner function to vanish in the limit.
+
+Explicitly we have 
+\begin{equation}
+    u_{00}=0, \quad u_{01} = \sqrt{J},  \quad u_{10} = \sqrt{J}, \quad u_{11} = 2\sqrt{J}. 
+\end{equation}
+So, when $r\rightarrow \infty$ we again can see that what matter the limit $Je^{2r}$. 
+
+The broad term contributes $e^{-2r}v_{ij}^2\le Je^{-2r}$. If it does not vanish, then $Je^{2r}\to\infty$, and the narrow term sends every correlator except $E_{00}$ to $0$; in particular, this holds at fixed $J$. So a non-vanishing limit requires $Je^{2r}\to\kappa_\infty<\infty$, in which case the broad term is negligible. Thus 
+\begin{equation}
+    \lim_{r\rightarrow \infty}W_r(\alpha_i,\beta_j) = \frac{1}{\pi^{2}}\lim_{r\rightarrow \infty}\exp\!\Big[-(i+j)^2e^{2r}\,J\Big] = \frac{1}{\pi^{2}}\exp\!\Big [-(i+j)^2\kappa^*\Big]
+    \label{q033: Wigner in the limit}
+\end{equation}
+
+From the expression, one clearly sees that if $\kappa^* = 0$, all the correlators are equal to one (which is precisely the case of b) when $J(r)$ decays sufficiently faster in $r$ than $e^{-2r}$, that is why the precise scaling matters)
+
+For this case, the limit yields the probabilities of disagreement given by:
+\begin{equation}
+\begin{split}
+    \delta_{00} &= 0 \\
+    \delta_{10}= \delta_{01}&= (1-e^{-\kappa^*})/2 = \kappa^*/2  + O(\kappa^{*\,2})\\
+    \delta_{11}&= (1-e^{-4\kappa^*})/2 = 2\kappa^* + O(\kappa^{*\, 2})
+\end{split}
+\end{equation}
+such that for small enough $\kappa^*$ we actually have $\delta_{11}>  \delta_{10}+ \delta_{00} + \delta_{01}$. So the important property here is that the coefficient $4$ in the exponent is large enough such that it allows the violation of the inequality somewhere near $0$ despite collapsing as it gets sufficiently close to $0$.
+
+More specifically, the very geometry of the chosen points from the phase space (settings) plays a role, since $(i+j)^2 > i^2 + j^2$ whenever $i,j$ are positive. And from \eqref{q033: Wigner in the limit} we have that the disagreement probabilities are $\delta_{ij}\approx (i+j)^2 \kappa^*/2 $. 
+
+So you can even re-scale each setting, without changing the relative sign, and we would still have a violation; for instance, if $\alpha_1 = a\sqrt{J}, \beta_1= -b\sqrt{J}$, then
+\begin{equation}
+    u_{00}=0, \quad u_{01}=a\sqrt{J}, \quad  u_{10}=b, \quad u_{11}=(a+b)\sqrt{J},
+\end{equation}
+and the inequality would be violated through $(a+b)^2>a^2+b^2$ for $a,b$ with the same sign, for small enough $k^* = \lim_{r\rightarrow \infty} Je^{2r}$.
+
 \end{solution}
+
+
 
 % \begin{remark}
 % \end{remark}
